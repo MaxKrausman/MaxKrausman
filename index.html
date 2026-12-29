@@ -8,47 +8,49 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
-
+<header class="hero"><div class="page">
   <nav aria-label="Main">
     <a href="index.html" aria-current="page">About me</a>
     <a href="resume.html">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
-
-  <main>
-    <header class="intro">
-      <div>
-        <h1>Hi, I'm Max Krausman.</h1>
-        <p class="lead">I'm a college student from Cedar Springs, Michigan. I work in a lumberyard, I'm going to school for MRI, and I make video games.</p>
-        <div class="actions">
-          <a class="button" href="mailto:maxkrausman@gmail.com">Email me</a>
-          <a href="resume.html">See my resume</a>
-        </div>
+  <div class="intro">
+    <div class="intro-text">
+      <h1>Hi, I'm Max Krausman.</h1>
+      <p class="lead">I'm a college student from Cedar Springs, Michigan. I work in a lumberyard, I'm going to school for MRI, and I make video games.</p>
+      <div class="actions">
+        <a class="button" href="mailto:maxkrausman@gmail.com">Email me</a>
+        <a href="resume.html">See my resume</a>
       </div>
-      <img src="images/headshot.jpg" width="320" height="400" alt="Max Krausman, smiling with arms crossed">
-    </header>
+    </div>
+    <img src="images/headshot.jpg" width="320" height="400" alt="Max Krausman, smiling with arms crossed">
+  </div>
+</div></header>
 
-    <section id="about">
+<main>
+  <section id="about"><div class="page split">
       <h2>My story</h2>
       <div class="story">
         <p>I went to Grand Valley State for computer science, and two years in I decided to switch to MRI. I wanted a job where I'd work with a lot of different people and get to help them. Now I'm at Grand Rapids Community College working toward that degree. I still code and make games on my own time.</p>
         <p>I've worked through most of it. In high school I was running the front at Momma's Boy with a team of three, and these days I'm out in the lumberyard at Menards, helping people find what they need and getting it loaded.</p>
       </div>
-    </section>
+  </div></section>
 
-    <section id="interests">
+  <section id="interests">
+    <svg class="python" aria-hidden="true"></svg>
+    <div class="page">
       <h2>What I'm into</h2>
-      <dl class="skills">
+      <dl class="interests">
         <div><dt>Making games</dt><dd>I've spent more than five years building games in Unity.</dd></div>
         <div><dt>Coding</dt><dd>I write C#, Java, Python and JavaScript. <a href="https://github.com/MaxKrausman">I'm on GitHub.</a></dd></div>
         <div><dt>Building computers</dt><dd>I've put together several of them myself.</dd></div>
         <div><dt>Sports</dt><dd>I earned three varsity letters at Rockford High School and was named Athlete of the Month.</dd></div>
         <div><dt>Reptiles</dt><dd>I have a ball python.</dd></div>
       </dl>
-    </section>
+    </div>
+  </section>
 
-    <section id="work">
+  <section id="work"><div class="page split">
       <h2>What I'm like to work with</h2>
       <dl class="skills">
         <div><dt>I teach patiently</dt><dd>I've trained about 20 new hires across multiple jobs, and I explain things clearly.</dd></div>
@@ -56,29 +58,27 @@
         <div><dt>I check my work</dt><dd>Small mistakes multiply, so safety and accuracy come before speed.</dd></div>
         <div><dt>I figure things out</dt><dd>I pick up new tasks fast and get the job done with whatever I have on hand.</dd></div>
       </dl>
-    </section>
+  </div></section>
 
-    <section id="experience">
+  <section id="experience" class="jobs-band"><div class="page split">
       <h2>Where I've worked</h2>
       <div>
         <ul class="jobs">
-          <li><strong>Menards, 2025 to now</strong>I work in the outside yard. I'm forklift certified, and I help customers find the right materials and get them loaded.</li>
-          <li><strong>Arc Archer, summer 2024</strong>I worked on the assembly line, following a quality process at a steady pace.</li>
-          <li><strong>Momma's Boy, 2022 to 2024</strong>I was a front supervisor and served 200+ customers on busy nights.</li>
+          <li><span class="when">2025 to now</span><div class="what"><strong>Menards</strong>I work in the outside yard. I'm forklift certified, and I help customers find the right materials and get them loaded.</div></li>
+          <li><span class="when">Summer 2024</span><div class="what"><strong>Arc Archer</strong>I worked on the assembly line, following a quality process at a steady pace.</div></li>
+          <li><span class="when">2022 to 2024</span><div class="what"><strong>Momma's Boy</strong>I was a front supervisor and served 200+ customers on busy nights.</div></li>
         </ul>
-        <p><a href="resume.html">See my full resume</a></p>
+        <a href="resume.html">See my full resume</a>
       </div>
-    </section>
+  </div></section>
 
-    <section id="contact">
+  <section id="contact"><div class="page">
       <h2>Say hello</h2>
-      <div>
-        <p>If you're hiring or have a question, send me an email.</p>
-        <p><a class="email" href="mailto:maxkrausman@gmail.com">maxkrausman@gmail.com</a></p>
-      </div>
-    </section>
-  </main>
+      <p>If you're hiring or have a question, send me an email.</p>
+      <a class="email" href="mailto:maxkrausman@gmail.com">maxkrausman@gmail.com</a>
+  </div></section>
+</main>
 
-</div>
+<script src="python.js"></script>
 </body>
 </html>

@@ -4,13 +4,21 @@
   font-weight: 400 900;
   font-display: swap;
 }
+@font-face {
+  font-family: "Young Serif";
+  src: url("fonts/young-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
-  --navy: #1c2b45;      /* text and headings */
-  --slate: #55627a;     /* dates and quieter text */
-  --line: #d5dae2;
-  --yellow: #ffc928;    /* main button only */
+  --navy: #14233f;
+  --slate: #52607a;     /* dates and quieter text */
+  --mist: #e6ecf5;      /* pale blue band */
+  --line: #ccd5e3;
+  --yellow: #ffc928;
   --white: #ffffff;
+  --display: "Young Serif", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -24,110 +32,122 @@ body {
 }
 
 a { color: inherit; text-underline-offset: 0.2em; }
-a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+p { margin: 0 0 1rem; }
 
-.page { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+.page { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.75rem; }
 
-/* Top links */
-nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1.25rem 0; }
+/* Navy top of the page */
+.hero { background: var(--navy); color: var(--white); }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding: 1.5rem 0; }
 nav a { padding: 0.5rem 0; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
+nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 0.5em; }
 
-/* Intro */
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 17.5rem;
-  gap: 4rem;
-  align-items: end;
-  padding: 3rem 0 5rem;
-}
-h1 {
-  margin: 0 0 1.75rem;
-  font-size: clamp(3rem, 8vw, 5.75rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-}
-.lead { max-width: 32rem; margin: 0 0 2rem; font-size: 1.375rem; line-height: 1.45; }
-.intro img { display: block; width: 100%; height: auto; }
+.intro { display: grid; grid-template-columns: 1fr 20rem; gap: 4rem; align-items: end; padding-top: 3.5rem; }
+.intro-text { padding-bottom: 6rem; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h1 { margin: 0 0 1.75rem; font-size: clamp(3.25rem, 9vw, 7rem); line-height: 1; letter-spacing: -0.025em; }
+.lead { max-width: 34rem; margin: 0 0 2.25rem; font-size: 1.375rem; line-height: 1.5; }
+/* The photo hangs over the edge of the navy */
+.intro img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; margin-bottom: -5rem; position: relative; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
-.button {
-  padding: 0.8rem 1.4rem;
-  background: var(--yellow);
-  font-weight: 700;
-  text-decoration: none;
-}
-.button:hover { background: var(--navy); color: var(--white); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; align-items: center; }
+.button { padding: 0.9rem 1.6rem; background: var(--yellow); color: var(--navy); font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--white); }
 
-/* Sections: heading on the left, content on the right */
-section {
-  display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 1.5rem 3rem;
-  padding: 3.5rem 0;
-  border-top: 1px solid var(--line);
-}
-h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-section p { max-width: 38rem; margin: 0 0 1rem; }
-section p:last-child { margin-bottom: 0; }
+/* Sections */
+section { padding: 6rem 0; }
+h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.015em; }
+.split { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem 4rem; }
 
+.story { max-width: 40rem; padding-top: 0.25rem; font-size: 1.3125rem; line-height: 1.6; }
+.story p { margin-bottom: 1.5rem; }
+.story p:last-child { margin-bottom: 0; }
+
+/* What I'm into, with the python along the top */
+#interests { position: relative; padding-top: 9rem; background: var(--mist); }
+.python { position: absolute; top: 0; left: 0; width: 100%; height: 7.5rem; overflow: hidden; pointer-events: none; }
+.interests { margin: 3rem 0 0; }
+.interests div { display: grid; grid-template-columns: 17rem 1fr; gap: 0.25rem 4rem; align-items: baseline; padding: 1.4rem 0; border-top: 1px solid #b9c5d8; }
+.interests dt { font-family: var(--display); font-size: 1.5rem; line-height: 1.25; }
+.interests dd { max-width: 38rem; margin: 0; font-size: 1.125rem; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 3rem; margin: 0; padding-top: 0.4rem; }
+.skills dt { font-size: 1.1875rem; font-weight: 700; }
+.skills dd { margin: 0.2rem 0 0; }
+
+.jobs-band { padding-top: 0; }
+.jobs { margin: 0; padding: 0; list-style: none; }
+.jobs li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.1rem 2rem; padding: 0 0 2rem; }
+.jobs .when { color: var(--slate); padding-top: 0.15rem; }
+.jobs strong { display: block; font-size: 1.1875rem; }
+.jobs .what { max-width: 32rem; }
+
+/* Navy end of the page */
+#contact { background: var(--navy); color: var(--white); }
+#contact p { margin: 1rem 0 2rem; font-size: 1.1875rem; }
+.email { font-family: var(--display); font-size: clamp(1.45rem, 6vw, 4rem); line-height: 1.2; letter-spacing: -0.02em; text-decoration-color: var(--yellow); text-decoration-thickness: 0.07em; }
+.email:hover { color: var(--yellow); }
+
+/* Resume page */
+.print-only { display: none; }
+.resume-intro { display: block; padding-top: 2rem; }
+.resume-intro h1 { font-size: clamp(2.75rem, 7vw, 5rem); margin-bottom: 1.25rem; }
+.resume-intro .intro-text { padding-bottom: 4.5rem; }
+.resume section { padding: 4rem 0; }
+.resume section + section { padding-top: 0; }
 .entry + .entry { margin-top: 2.5rem; }
 .entry h3 { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 .entry .where { margin: 0.15rem 0 0.75rem; color: var(--slate); }
 .entry ul { max-width: 38rem; margin: 0; padding-left: 1.1rem; }
 .entry li + li { margin-top: 0.4rem; }
+.resume section p { max-width: 38rem; }
 
-.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2.5rem; margin: 0; }
-.skills dt { font-weight: 700; }
-.skills dd { margin: 0.15rem 0 0; }
-
-.email { font-size: clamp(1.25rem, 4.5vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
-
-nav a[aria-current] { font-weight: 700; }
-
-/* Resume page has a smaller intro with no photo */
-.resume-intro { display: block; padding: 2rem 0 3.5rem; }
-.resume-intro h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin-bottom: 1rem; }
-
-/* Home page */
-.story p { font-size: 1.1875rem; line-height: 1.55; margin-bottom: 1.25rem; }
-.jobs { margin: 0; padding: 0; list-style: none; }
-.jobs li { max-width: 38rem; }
-.jobs li + li { margin-top: 1.5rem; }
-.jobs strong { display: block; font-size: 1.1875rem; }
-.jobs + p { margin-top: 2rem; }
-
-@media (max-width: 48rem) {
-  .intro { grid-template-columns: 1fr; gap: 2.5rem; padding: 1.5rem 0 3.5rem; }
-  .intro img { width: 12rem; order: -1; }
+@media (max-width: 56rem) {
+  .intro { grid-template-columns: 1fr; gap: 0; padding-top: 1.5rem; }
+  .intro-text { padding-bottom: 3rem; }
+  .intro img { width: 14rem; }
   .lead { font-size: 1.1875rem; }
-  section { grid-template-columns: 1fr; padding: 2.5rem 0; }
-  .skills { grid-template-columns: 1fr; }
+  section { padding: 4rem 0; }
+  body:not(.resume) #about { padding-top: 8rem; }
+  .split, .interests div { grid-template-columns: 1fr; }
+  .story { font-size: 1.1875rem; }
+  .jobs-band { padding-top: 0; }
+  #interests { padding-top: 7rem; }
+  .python { height: 5.5rem; }
+}
+@media (max-width: 36rem) {
+  .skills { grid-template-columns: 1fr; gap: 1.5rem; }
+  .jobs li { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Printing resume.html gives the one-page resume (resume.pdf) */
-.print-only { display: none; }
 @media print {
   @page { size: letter; margin: 0.5in 0.65in; }
   body { font-size: 10pt; line-height: 1.35; color: #000; }
   .page { max-width: none; padding: 0; }
   nav, .actions { display: none; }
+  .hero { background: none; color: #000; }
+  h1, h2 { font-family: inherit; font-weight: 700; }
+  .intro-text, .resume-intro .intro-text { padding: 0; }
   .print-only { display: block; margin: 0 0 6pt; }
-  .intro { display: block; padding: 0 0 10pt; }
-  h1 { margin: 0 0 4pt; font-size: 26pt; line-height: 1; letter-spacing: -0.03em; }
+  .intro, .resume-intro { display: block; padding: 0 0 10pt; }
+  h1, .resume-intro h1 { font-weight: 800; margin: 0 0 4pt; font-size: 26pt; line-height: 1; letter-spacing: -0.03em; }
     .lead { max-width: none; margin: 0; font-size: 10.5pt; }
-  section { grid-template-columns: 0.95in 1fr; gap: 0 0.15in; padding: 7pt 0; break-inside: auto; }
+  .resume section, .resume section + section { padding: 0; }
+  .split { grid-template-columns: 0.95in 1fr; gap: 0 0.15in; padding: 7pt 0; border-top: 1px solid #ccc; }
   h2 { font-size: 12.5pt; }
   .entry h3 { font-size: 11pt; }
   .entry .where { margin: 0 0 2pt; color: #333; }
   .entry + .entry { margin-top: 6pt; }
   .entry li + li { margin-top: 1pt; }
   .entry { break-inside: avoid; }
-  section p, .entry ul { max-width: none; }
+  .resume section p, .entry ul { max-width: none; }
   section p { margin-bottom: 3pt; }
-  .skills { gap: 5pt 0.3in; }
+  .skills { grid-template-columns: 1fr 1fr; gap: 5pt 0.3in; padding: 0; }
+  .skills dt { font-size: inherit; }
   .skills dd { margin: 0; }
 }
